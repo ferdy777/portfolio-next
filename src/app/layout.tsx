@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { Navbar } from "@/components/navbar"; // import Navbar here
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/sections/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -56,13 +57,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-50`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* ThemeProvider wraps everything including Navbar */}
         <ThemeProvider>
-          {/* Navbar must be inside the ThemeProvider so useTheme works */}
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

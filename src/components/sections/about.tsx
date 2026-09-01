@@ -1,143 +1,86 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { Check } from "lucide-react";
+import Image from "next/image";
+
+const containerVariants = {
+  hidden: { opacity: 1 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
 
 export function About() {
-  const { ref, inView } = useInView({ threshold: 0.2 });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
-  };
-
-  const highlights = [
-    "3+ years of frontend development experience",
-    "Strong expertise in React, Next.js, and TypeScript",
-    "Experienced in building scalable and modular UI architectures",
-    "Passionate about performance optimization and clean code",
-  ];
-
   return (
     <section
       id="about"
-      className="py-20 bg-slate-50 dark:bg-slate-900/50"
-      ref={ref}
+      className="relative py-24 sm:py-32 overflow-hidden bg-white dark:bg-transparent"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Faint portrait watermark, right side — echoes the hero photo without competing with it */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-1/2 opacity-[0.05] dark:opacity-[0.08]">
+        <Image
+          src="/images/profile.jpeg"
+          alt=""
+          fill
+          className="object-cover object-top grayscale"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-white dark:from-[#070a12] via-transparent to-transparent" />
+      </div>
+
+      <div className="max-w-6xl relative mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="max-w-4xl mx-auto"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="max-w-4xl"
         >
-          {/* Section Title */}
-          <motion.div variants={itemVariants} className="mb-12">
-            <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">
-              About{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-pink-600">
-                Me
-              </span>
-            </h2>
-            <div className="h-1 w-20 bg-gradient-to-r from-indigo-600 to-pink-600 rounded-full" />
+          <motion.div
+            variants={itemVariants}
+            className="flex items-center gap-3 mb-6 text-sm font-semibold tracking-widest text-blue-600 dark:text-blue-400"
+          >
+            <span>01</span>
+            <span className="h-px w-8 bg-blue-600/40 dark:bg-blue-400/40" />
+            <span className="uppercase text-slate-500 dark:text-slate-400">About</span>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Left Column */}
-            <motion.div variants={itemVariants} className="space-y-6">
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                I am a dedicated Frontend Developer with over 3 years of
-                experience building modern, responsive, and user-focused web
-                applications. I specialize in creating clean and maintainable
-                interfaces using React, Next.js, and TypeScript.
-              </p>
-
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                I enjoy transforming complex ideas into intuitive digital
-                experiences. My focus is on performance, scalability, and
-                writing modular code that aligns with industry best practices.
-              </p>
-
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Beyond development, I continuously improve my skills by
-                exploring new frontend technologies, refining UI systems, and
-                contributing to team-based projects.
-              </p>
-            </motion.div>
-
-            {/* Right Column - Highlights */}
-            <motion.div variants={itemVariants} className="space-y-4">
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
-                Highlights
-              </h3>
-
-              {highlights.map((highlight, index) => (
-                <motion.div
-                  key={index}
-                  className="flex items-start gap-3"
-                  variants={itemVariants}
-                  whileHover={{ x: 10 }}
-                >
-                  <motion.div
-                    className="shrink-0 w-6 h-6 rounded-full bg-gradient-to-r from-indigo-600 to-pink-600 flex items-center justify-center mt-1"
-                    whileHover={{ scale: 1.2 }}
-                  >
-                    <Check className="w-4 h-4 text-white" />
-                  </motion.div>
-                  <p className="text-slate-600 dark:text-slate-300 pt-1">
-                    {highlight}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Stats Section */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate={inView ? "visible" : "hidden"}
-            className="grid grid-cols-3 gap-8 mt-16 pt-16 border-t border-slate-200 dark:border-slate-800"
+          <motion.h2
+            variants={itemVariants}
+            className="text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-[1.15] mb-8"
           >
-            {[
-              { number: "10+", label: "Projects Built" },
-              { number: "3+", label: "Years Experience" },
-              { number: "100%", label: "Commitment to Quality" },
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="text-center"
-              >
-                <motion.div
-                  className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-indigo-600 to-pink-600 bg-clip-text text-transparent mb-2"
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={inView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ delay: 0.5 + index * 0.1, duration: 0.8 }}
+            Frontend systems built to scale
+            <br className="hidden sm:block" /> — and to ship fast.
+          </motion.h2>
+
+          <motion.p
+            variants={itemVariants}
+            className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
+          >
+            With 3+ years of experience, I&apos;m a Frontend Engineer
+            specializing in production web applications built with
+            JavaScript, React, Next.js, and TypeScript — across SaaS,
+            automotive, and fintech products. I&apos;ve worked across
+            billing and e-invoicing platforms, automotive booking systems,
+            and utility payment platforms, translating designs into
+            responsive, reusable component libraries and integrating REST
+            APIs to deliver client-facing products end-to-end, working
+            closely with designers and backend engineers throughout.
+          </motion.p>
+
+          <motion.div variants={itemVariants} className="flex flex-wrap gap-2.5 mt-8">
+            {["React & Next.js", "TypeScript", "Design Systems", "REST API Integration"].map(
+              (focus) => (
+                <span
+                  key={focus}
+                  className="px-4 py-1.5 text-sm font-medium rounded-full border border-slate-300 dark:border-white/15 text-slate-600 dark:text-slate-300"
                 >
-                  {stat.number}
-                </motion.div>
-                <p className="text-slate-600  dark:text-slate-400">
-                  {stat.label}
-                </p>
-              </motion.div>
-            ))}
+                  {focus}
+                </span>
+              )
+            )}
           </motion.div>
         </motion.div>
       </div>

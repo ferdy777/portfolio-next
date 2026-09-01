@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "shadcn/tailwind.css";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -22,22 +22,22 @@
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 224 30% 3.5%;
     --foreground: 210 40% 98%;
-    --card: 217.2 32.6% 17.5%;
+    --card: 222 25% 8%;
     --card-foreground: 210 40% 98%;
-    --popover: 217.2 32.6% 17.5%;
+    --popover: 222 25% 8%;
     --popover-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
+    --muted: 222 20% 12%;
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 217.2 91.2% 59.8%;
     --destructive: 0 62.8% 30.6%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 217.2 20% 16%;
+    --input: 217.2 20% 16%;
     --primary: 217.2 91.2% 59.8%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 192.5 91.4% 55.7%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
   }
 }
 
@@ -49,10 +49,25 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.06), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(34, 211, 238, 0.05), transparent 40%);
+    background-attachment: fixed;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.14), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(34, 211, 238, 0.1), transparent 40%);
   }
 
   html {
     scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
   }
 
   /* Scrollbar Styling */

@@ -139,9 +139,9 @@ My journey in tech has been driven by curiosity and a desire to continuously lea
 };
 
 export const THEME_COLORS = {
-  primary: "#6366f1", // Indigo
-  secondary: "#ec4899", // Pink
+  primary: "#3b82f6", // Blue
+  secondary: "#22d3ee", // Cyan
   accent: "#06b6d4", // Cyan
-  dark: "#0f172a", // Dark slate
+  dark: "#070a12", // Near-black
   light: "#f8fafc", // Light slate
 };
