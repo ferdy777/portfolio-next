@@ -70,7 +70,7 @@ export function Skills({ standalone = true }: { standalone?: boolean }) {
   return (
     <section
       id="skills"
-      className={standalone ? "py-24 sm:py-32 bg-slate-50 dark:bg-transparent" : "pt-4 pb-8"}
+      className={standalone ? "py-14 sm:py-20 bg-slate-50 dark:bg-transparent" : "py-14 sm:py-20"}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [
@@ -19,6 +20,23 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Prevent the page behind the drawer from scrolling while it's open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
 
   const scrollToSection = useCallback((href: string) => {
     const id = href.slice(1);
@@ -31,8 +49,12 @@ export function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    scrollToSection(href);
     setIsOpen(false);
+    // Release the mobile-menu scroll lock immediately (don't wait for the
+    // effect below to run) so the scroll call right after this actually
+    // has a scrollable page to work with.
+    document.body.style.overflow = "";
+    scrollToSection(href);
   };
 
   // If the page loads with a hash already in the URL (e.g. a bookmarked
@@ -76,6 +98,7 @@ export function Navbar() {
   }, []);
 
   return (
+    <>
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
@@ -134,47 +157,59 @@ export function Navbar() {
           </div>
         </div>
       </div>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/30 backdrop-blur-sm md:hidden z-40"
-            onClick={() => setIsOpen(false)}
-          >
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="absolute right-0 top-0 h-full w-3/4 bg-white dark:bg-slate-950 shadow-lg p-6"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex flex-col space-y-4 mt-10">
-                {navItems.map((item) => {
-                  const isActive = activeSection === item.href.slice(1);
-                  return (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      onClick={(e) => handleNavClick(e, item.href)}
-                      className={`text-lg font-medium transition-colors cursor-pointer ${
-                        isActive
-                          ? "text-blue-600 dark:text-blue-400"
-                          : "text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400"
-                      }`}
-                    >
-                      {item.name}
-                    </a>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </nav>
+
+    {mounted &&
+      createPortal(
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 isolate bg-black/70! md:hidden z-[9999]"
+              onClick={() => setIsOpen(false)}
+            >
+              <motion.div
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "100%" }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                className="absolute right-0 top-0 h-full w-3/4 isolate bg-white! dark:bg-slate-950! shadow-lg p-6"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="absolute top-4 right-4 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                  aria-label="Close menu"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+                <div className="flex flex-col space-y-4 mt-10">
+                  {navItems.map((item) => {
+                    const isActive = activeSection === item.href.slice(1);
+                    return (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        onClick={(e) => handleNavClick(e, item.href)}
+                        className={`text-lg font-medium transition-colors cursor-pointer ${
+                          isActive
+                            ? "text-blue-600 dark:text-blue-400"
+                            : "text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400"
+                        }`}
+                      >
+                        {item.name}
+                      </a>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
+    </>
   );
 }

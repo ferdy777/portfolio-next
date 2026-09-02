@@ -119,7 +119,7 @@ function RoleCard({ role, index }: { role: Role; index: number }) {
 
 export function Experience() {
   return (
-    <section id="experience" className="py-24 sm:py-32 bg-slate-50 dark:bg-transparent">
+    <section id="experience" className="py-14 sm:py-20 bg-slate-50 dark:bg-transparent">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}

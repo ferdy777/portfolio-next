@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ferdinard-stephen.onrender.com"),
   title: "Ferdy - Frontend Engineer & Creative Problem Solver",
   description:
     "Advanced portfolio showcasing projects, skills, and experience in full-stack web development",
@@ -26,6 +27,21 @@ export const metadata: Metadata = {
     title: "Ferdy - Frontend Engineer",
     description: "Building beautiful and functional web experiences",
     url: "https://ferdinard-stephen.onrender.com/",
+    siteName: "Ferdy - Frontend Engineer",
+    images: [
+      {
+        url: "/images/profile.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Ferdy - Frontend Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ferdy - Frontend Engineer",
+    description: "Building beautiful and functional web experiences",
+    images: ["/images/profile.jpeg"],
   },
 };
 

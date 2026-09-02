@@ -63,7 +63,7 @@ function DraftCard({ draft }: { draft: (typeof drafts)[number] }) {
 
 export function Blog() {
   return (
-    <section id="blog" className="py-24 sm:py-32">
+    <section id="blog" className="py-14 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}

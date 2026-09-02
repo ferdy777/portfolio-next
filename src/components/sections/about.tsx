@@ -17,7 +17,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 overflow-hidden bg-white dark:bg-transparent"
+      className="relative py-14 sm:py-20 overflow-hidden bg-white dark:bg-transparent"
     >
       {/* Faint portrait watermark, right side — echoes the hero photo without competing with it */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-1/2 opacity-[0.05] dark:opacity-[0.08]">

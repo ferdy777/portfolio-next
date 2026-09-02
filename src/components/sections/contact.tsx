@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, ArrowRight } from "lucide-react";
+import { Mail, MessageCircle, Linkedin, Github, ArrowRight } from "lucide-react";
 
 const containerVariants = {
   hidden: { opacity: 1 },
@@ -17,6 +17,12 @@ export function Contact() {
   const contactMethods = [
     { icon: Mail, title: "Email", value: "ferdstep7@gmail.com", href: "mailto:ferdstep7@gmail.com" },
     {
+      icon: MessageCircle,
+      title: "WhatsApp",
+      value: "+234 815 304 1080",
+      href: "https://wa.me/2348153041080",
+    },
+    {
       icon: Linkedin,
       title: "LinkedIn",
       value: "linkedin.com/in/ferdinard-stephen",
@@ -26,7 +32,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-24 sm:py-32">
+    <section id="contact" className="py-14 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
