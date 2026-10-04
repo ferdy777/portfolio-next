@@ -51,15 +51,6 @@ const caseStudies: CaseStudy[] = [
     tags: ["Next.js", "TypeScript", "Context API", "Tailwind CSS"],
   },
   {
-    company: "HZ Infra",
-    title: "IT Solutions Company Website",
-    description:
-      "Frontend development for a company website covering software development, UI/UX design, and DevOps services, with a clean, professional layout reflecting the company's brand identity.",
-    outcome: "Clean, professional, brand-aligned layout",
-    link: "https://www.hzinfra.ng/",
-    tags: ["React", "TypeScript", "Tailwind CSS", "REST APIs"],
-  },
-  {
     company: "Gmedics",
     title: "Pharmaceutical Trade Network Website",
     description:

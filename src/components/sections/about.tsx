@@ -59,15 +59,7 @@ export function About() {
             variants={itemVariants}
             className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
           >
-            With 3+ years of experience, I&apos;m a Frontend Engineer
-            specializing in production web applications built with
-            JavaScript, React, Next.js, and TypeScript — across SaaS,
-            automotive, and fintech products. I&apos;ve worked across
-            billing and e-invoicing platforms, automotive booking systems,
-            and utility payment platforms, translating designs into
-            responsive, reusable component libraries and integrating REST
-            APIs to deliver client-facing products end-to-end, working
-            closely with designers and backend engineers throughout.
+            Frontend Engineer with 3+ years of experience building production web applications with JavaScript, React, TypeScript, and Next.js across SaaS, automotive, and fintech products. Skilled at translating designs into responsive, reusable component libraries, integrating REST APIs, and delivering client-facing platforms end-to-end. Strong focus on clean, maintainable code, performance, and accessibility, with hands-on experience in state management, authentication, and role-based access control. Collaborative and detail-oriented professional who works effectively with designers, product teams, and backend engineers, and is committed to continuous learning and delivering a great user experience.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-2.5 mt-8">

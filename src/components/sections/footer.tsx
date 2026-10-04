@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, MessageCircle, Linkedin, Mail } from "lucide-react";
+import { Github, MessageCircle, Mail } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -12,11 +12,6 @@ export function Footer() {
       icon: MessageCircle,
       href: "https://wa.me/2348153041080",
       label: "WhatsApp",
-    },
-    {
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/ferdinard-stephen?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-      label: "LinkedIn",
     },
     { icon: Mail, href: "mailto:ferdstep7@gmail.com", label: "Email" },
   ];

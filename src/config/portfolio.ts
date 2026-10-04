@@ -7,7 +7,6 @@ export const PORTFOLIO_DATA = {
   location: "Your Location",
   social: {
     github: "https://github.com",
-    linkedin: "https://linkedin.com",
     twitter: "https://twitter.com",
     portfolio: "https://portfolio.com",
   },
@@ -132,7 +131,6 @@ My journey in tech has been driven by curiosity and a desire to continuously lea
         text: "Send me an email",
         link: "mailto:contact@example.com",
       },
-      { icon: "Linkedin", text: "Connect on LinkedIn", link: "#" },
       { icon: "Github", text: "Check my GitHub", link: "#" },
     ],
   },

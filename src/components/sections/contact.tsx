@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, Linkedin, Github, ArrowRight } from "lucide-react";
+import { Mail, MessageCircle, Github, ArrowRight } from "lucide-react";
 
 const containerVariants = {
   hidden: { opacity: 1 },
@@ -21,12 +21,6 @@ export function Contact() {
       title: "WhatsApp",
       value: "+234 815 304 1080",
       href: "https://wa.me/2348153041080",
-    },
-    {
-      icon: Linkedin,
-      title: "LinkedIn",
-      value: "linkedin.com/in/ferdinard-stephen",
-      href: "https://www.linkedin.com/in/ferdinard-stephen?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     },
     { icon: Github, title: "GitHub", value: "github.com/ferdy777", href: "https://github.com/ferdy777" },
   ];
