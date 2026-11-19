@@ -17,7 +17,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative py-14 sm:py-20 overflow-hidden bg-white dark:bg-transparent"
+      className="relative py-16 sm:py-24 overflow-hidden bg-white dark:bg-transparent"
     >
       {/* Faint portrait watermark, right side — echoes the hero photo without competing with it */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-1/2 opacity-[0.05] dark:opacity-[0.08]">
@@ -59,7 +59,7 @@ export function About() {
             variants={itemVariants}
             className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
           >
-            Frontend Engineer with 3+ years of experience building production web applications with JavaScript, React, TypeScript, and Next.js across SaaS, automotive, and fintech products. Skilled at translating designs into responsive, reusable component libraries, integrating REST APIs, and delivering client-facing platforms end-to-end. Strong focus on clean, maintainable code, performance, and accessibility, with hands-on experience in state management, authentication, and role-based access control. Collaborative and detail-oriented professional who works effectively with designers, product teams, and backend engineers, and is committed to continuous learning and delivering a great user experience.
+            Frontend Engineer with 3+ years of experience building production web applications with React, TypeScript, and Next.js across fintech, automotive, and SaaS products. Experienced in building reusable component libraries, integrating REST APIs, optimizing performance, and delivering responsive, client-facing platforms from design to production.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-2.5 mt-8">

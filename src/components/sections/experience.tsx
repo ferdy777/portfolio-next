@@ -23,17 +23,17 @@ const itemVariants = {
 
 const roles: Role[] = [
   {
-    company: "Skullnex",
+    company: "Skuulnex",
     title: "Frontend Engineer · Full-time",
     duration: "Oct 2025 — Present",
     location: "Nigeria · Remote",
     bullets: [
       "Architected and delivered a multi-tenant school management platform using React and TypeScript, enabling isolated data handling and independent onboarding for multiple school clients.",
-      "Built secure tenant onboarding and authentication flows, streamlining client activation and enforcing role-based access across tenants.",
+      "Implemented the platform admin and organization admin applications for managing schools, including school listing and detail views for platform staff and school administrators.",
+      "Built secure tenant onboarding and authentication flows, streamlining client activation and enforcing role-based access across platform admins and organization admins.",
       "Developed a reusable component library with Tailwind CSS and Zustand, reducing UI duplication and accelerating feature delivery across platform modules.",
       "Integrated frontend interfaces with Swagger-documented REST APIs for accurate, low-latency data flow between client and server.",
-      "On a client e-invoicing platform (NRS/FIRS-integrated, built for Andersen Nigeria), built invoice filtering, a \"Received Invoices\" tab, payment status management, and role-based access control (RBAC) across Client Administrator, Client User, and Vendor roles.",
-      "Fixed CORS/proxy issues and added a refresh token interceptor on the e-invoicing platform to eliminate random session logouts, and audited the Tax Dashboard for currency formatting and UI bugs.",
+      "Compressed and optimized image and SVG assets, enabling a smoother onboarding experience and improving application performance and user engagement.",
     ],
     tags: ["React", "TypeScript", "Tailwind CSS", "Zustand", "REST APIs"],
   },
@@ -43,13 +43,14 @@ const roles: Role[] = [
     duration: "Oct 2023 — Sep 2025",
     location: "Remote",
     bullets: [
-      "Engineered a multi-step vehicle booking system with VIN decoding and dynamic form validation using React and MaterialUI, reducing user input errors and improving booking completion flow.",
-      "Integrated AI-powered vehicle pricing and damage assessment services via real-time APIs, enabling instant, data-driven cost estimates for end users.",
+      "Engineered a multi-step vehicle booking system with VIN decoding and dynamic form validation using React, Redux, Context API, and MaterialUI, reducing user input errors and improving booking completion flow.",
+      "Integrated AI-powered vehicle pricing and damage assessment services via real-time APIs, enabling instant, data-driven cost estimates that saved users time and improved user engagement.",
+      "Implemented client-side image compression with the browser-image-compression library for bulk uploads of damaged vehicle parts, reducing file sizes without losing quality and improving performance by approximately 90%.",
       "Collaborated with backend engineers on VIN lookup and vehicle data API integrations for accurate identification and reliable data exchange across the platform.",
       "Built a scalable, reusable component library with Tailwind CSS and Context API, improving UI consistency and reducing development time across booking modules.",
       "Worked closely with designers via Figma to deliver responsive, pixel-perfect interfaces, ensuring a consistent user experience across all device sizes.",
     ],
-    tags: ["React", "Material-UI", "Context API", "REST APIs"],
+    tags: ["React", "Redux", "Material-UI", "Context API", "REST APIs"],
   },
   {
     company: "Eglobal ICT Hub",
@@ -58,11 +59,12 @@ const roles: Role[] = [
     location: "Nigeria · Remote",
     bullets: [
       "Contributed to multiple client-facing projects including the Utility-Hub Website and Utility-Hub Web App, delivering features across both marketing and product surfaces.",
-      "Built the services page UI for the Utility-Hub Website using Next.js, TypeScript, and Context API, translating design specs into a fully responsive, production-ready page.",
+      "Optimized image and SVG file sizes on the Utility-Hub platform, enabling faster load times and improving user engagement by 45%.",
+      "Built the services page UI for the Utility-Hub Website using React, TypeScript, and Context API, translating design specs into a fully responsive, production-ready page.",
       "Developed responsive authentication pages (Login, Signup, Forgot Password) for the Utility-Hub Web App, delivering a smooth, accessible onboarding experience.",
       "Integrated frontend features with backend APIs using Postman documentation for reliable data flow between frontend and backend.",
     ],
-    tags: ["Next.js", "TypeScript", "Context API", "Figma"],
+    tags: ["React", "TypeScript", "Context API", "Figma"],
   },
   {
     company: "HNG Internship",
@@ -73,21 +75,21 @@ const roles: Role[] = [
       "Built responsive web pages and UI components using HTML, CSS, and JavaScript, translating design specs into functional, cross-browser-compatible interfaces.",
       "Implemented responsive layouts using CSS Flexbox and Grid, ensuring consistent user experience across desktop and mobile devices.",
       "Collaborated with cross-functional teams in an agile, sprint-based workflow, participating in code reviews and following Git/GitHub best practices.",
-      "Tested and debugged interfaces across browsers and screen sizes, fixing layout and compatibility issues before each submission.",
-      "Delivered weekly stage tasks under tight deadlines, using Git and GitHub for version control and feedback from reviewers and mentors.",
+      "Completed the Frontend Development Track and earned a Certificate of Completion from HNG Internship.",
+      "Delivered assigned frontend tasks within internship deadlines, applying HTML, CSS, and JavaScript fundamentals to real project briefs.",
     ],
     tags: ["HTML5", "CSS3", "JavaScript", "Git"],
   },
 ];
 
-function RoleCard({ role, index }: { role: Role; index: number }) {
+function RoleCard({ role, isLast }: { role: Role; isLast: boolean }) {
   return (
     <motion.div variants={itemVariants} className="relative pl-10 sm:pl-14">
       {/* Timeline rail */}
       <div className="absolute left-0 top-1.5 bottom-0 w-px bg-slate-200 dark:bg-white/10 last:hidden" />
       <span className="absolute left-0 top-1.5 -translate-x-1/2 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-blue-500/20" />
 
-      <div className="mb-12 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] p-6 sm:p-8">
+      <div className={`${isLast ? "mb-0" : "mb-12"} rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] p-6 sm:p-8`}>
         <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
           {role.duration}
         </span>
@@ -127,7 +129,7 @@ function RoleCard({ role, index }: { role: Role; index: number }) {
 
 export function Experience() {
   return (
-    <section id="experience" className="py-14 sm:py-20 bg-slate-50 dark:bg-transparent">
+    <section id="experience" className="py-16 sm:py-24 bg-slate-50 dark:bg-transparent">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -155,7 +157,7 @@ export function Experience() {
 
           <div className="max-w-3xl">
             {roles.map((role, index) => (
-              <RoleCard key={role.company} role={role} index={index} />
+              <RoleCard key={role.company} role={role} isLast={index === roles.length - 1} />
             ))}
           </div>
         </motion.div>

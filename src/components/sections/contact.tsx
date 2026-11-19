@@ -26,7 +26,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-14 sm:py-20">
+    <section id="contact" className="py-16 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -38,7 +38,7 @@ export function Contact() {
             variants={itemVariants}
             className="flex items-center justify-center gap-3 mb-6 text-sm font-semibold tracking-widest text-blue-600 dark:text-blue-400"
           >
-            <span>05</span>
+            <span>04</span>
             <span className="h-px w-8 bg-blue-600/40 dark:bg-blue-400/40" />
             <span className="uppercase text-slate-500 dark:text-slate-400">Contact</span>
           </motion.div>

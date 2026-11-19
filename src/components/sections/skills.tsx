@@ -14,20 +14,28 @@ const itemVariants = {
 
 const skillCategories = [
   {
-    name: "Core",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3"],
+    name: "Frontend",
+    skills: ["React.js", "Next.js", "TypeScript", "JavaScript"],
   },
   {
-    name: "Architecture & State",
-    skills: ["Context API", "Zustand", "Redux", "REST APIs", "Swagger"],
+    name: "Styling",
+    skills: ["Tailwind CSS", "CSS3", "SASS", "Bootstrap"],
   },
   {
-    name: "Styling & UI",
-    skills: ["Tailwind CSS", "SASS", "Bootstrap", "Responsive Design"],
+    name: "State Management",
+    skills: ["Zustand", "Redux", "Context API"],
   },
   {
-    name: "Testing & Tools",
-    skills: ["Cypress", "Jest", "E2E Testing", "Git", "Figma", "Postman"],
+    name: "Backend & APIs",
+    skills: ["Node.js", "Express.js", "REST APIs", "Swagger"],
+  },
+  {
+    name: "Testing",
+    skills: ["Cypress", "Jest", "Unit Testing", "E2E Testing"],
+  },
+  {
+    name: "Tools",
+    skills: ["Git", "GitHub", "Figma", "Postman"],
   },
 ];
 
@@ -70,7 +78,7 @@ export function Skills({ standalone = true }: { standalone?: boolean }) {
   return (
     <section
       id="skills"
-      className={standalone ? "py-14 sm:py-20 bg-slate-50 dark:bg-transparent" : "py-14 sm:py-20"}
+      className={standalone ? "py-16 sm:py-24 bg-slate-50 dark:bg-transparent" : "py-16 sm:py-24"}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

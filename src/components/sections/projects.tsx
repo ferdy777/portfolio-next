@@ -27,34 +27,25 @@ const caseStudies: CaseStudy[] = [
     company: "Eglobal ICT Hub",
     title: "IT Consulting Platform Website",
     description:
-      "Public-facing website for an IT consulting and solution provider helping businesses through digital transformation. Built and maintained frontend pages with a clean, accessible UI aligned to the company's branding.",
+      "IT consulting and solutions platform for businesses pursuing digital transformation; built and maintained frontend pages.",
     outcome: "Public-facing site · brand-aligned UI across every page",
     link: "https://eglobalicthub.com/",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
-  },
-  {
-    company: "QuickMech",
-    title: "Vehicle Booking & AI Pricing Platform",
-    description:
-      "Marketing website and multi-step booking system for an automotive services platform connecting vehicle owners with towing and repair services, with AI-powered vehicle pricing, damage assessment, and VIN/model lookup via real-time APIs.",
-    outcome: "AI-powered pricing · VIN lookup · multi-step booking flow",
-    link: "https://quickmechs.com/",
-    tags: ["React", "JavaScript", "Material-UI", "Context API"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "REST APIs", "Git"],
   },
   {
     company: "Utility Hub",
     title: "Nationwide Utility Bill Payment Platform",
     description:
-      "Frontend pages — including the services and landing sections — for a bill payment platform serving utility customers across Nigeria, built for a smooth, responsive cross-device payment experience.",
+      "Nationwide bill payment platform for utilities across Nigeria; built the responsive services and landing pages.",
     outcome: "Responsive, cross-device bill payment experience",
     link: "https://utilityhub.ng/",
-    tags: ["Next.js", "TypeScript", "Context API", "Tailwind CSS"],
+    tags: ["React", "TypeScript", "Context API", "Tailwind CSS", "REST APIs"],
   },
   {
     company: "Gmedics",
     title: "Pharmaceutical Trade Network Website",
     description:
-      "Frontend pages — Home, About Us, Services, and Contact — for a pharmaceutical trading company connecting drug manufacturers with healthcare providers, distributors, and pharmacies across Nigeria.",
+      "Pharmaceutical trading company website connecting manufacturers with healthcare providers, distributors, and pharmacies across Nigeria; built the Home, About Us, Services, and Contact pages.",
     outcome: "Connects manufacturers, distributors & pharmacies nationwide",
     link: "https://gmedics.com.ng/",
     tags: ["React", "TypeScript", "Tailwind CSS", "REST APIs"],
@@ -123,7 +114,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="py-14 sm:py-20">
+    <section id="projects" className="py-16 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
