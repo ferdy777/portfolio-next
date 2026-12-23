@@ -17,10 +17,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ferdinard-stephen.onrender.com"),
-  title: "Ferdy - Frontend Engineer & Creative Problem Solver",
+  title: "Ferdy - Frontend Engineer",
   description:
-    "Advanced portfolio showcasing projects, skills, and experience in full-stack web development",
-  keywords: ["Portfolio", "Developer", "Full Stack", "React", "Next.js"],
+    "Frontend Engineer with 4 years of experience in React, Next.js, TypeScript and JavaScript.",
+  keywords: ["Portfolio", "Developer", "Frontend Engineer", "React", "Next.js"],
   authors: [{ name: "Ferdy" }],
   openGraph: {
     type: "website",

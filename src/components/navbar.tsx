@@ -9,9 +9,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
 const navItems = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -102,7 +102,7 @@ export function Navbar() {
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
           ? "bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-lg"
-          : "bg-transparent"
+          : "bg-white dark:bg-slate-950"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -150,6 +150,7 @@ export function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 z-50 relative"
+              aria-label="Open menu"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -174,7 +175,7 @@ export function Navbar() {
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="absolute right-0 top-0 h-full w-3/4 isolate bg-white! dark:bg-slate-950! shadow-lg p-6"
+                className="absolute right-0 top-0 h-auto max-h-full overflow-y-auto rounded-bl-2xl w-3/4 isolate bg-white! dark:bg-slate-950! shadow-lg p-6"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button

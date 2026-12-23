@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-blue-50: #e8faf5;
+  --color-blue-100: #d0f3e8;
+  --color-blue-200: #a3e8d3;
+  --color-blue-300: #6ad6bb;
+  --color-blue-400: #34bc9e;
+  --color-blue-500: #0f9b80;
+  --color-blue-600: #087d68;
+  --color-blue-700: #076454;
+  --color-blue-800: #084f44;
+  --color-blue-900: #073f37;
+  --color-blue-950: #04261f;
+  --color-cyan-300: #ffa27d;
+  --color-cyan-400: #ff8a5c;
+  --color-cyan-500: #d9562a;
+}
+
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -206,3 +224,10 @@
     }
   }
 }
+/* Page colours and phone fixes */
+html { overflow-x: clip; }
+body, .dark body { background-image: none; overflow-wrap: break-word; }
+body { background-color: #f4fbf8; }
+body.antialiased:is(.dark *) { background-color: #061c18; }
+.hero-field { background: #06483c; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

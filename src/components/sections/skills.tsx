@@ -14,29 +14,69 @@ const itemVariants = {
 
 const skillCategories = [
   {
-    name: "Frontend",
-    skills: ["React.js", "Next.js", "TypeScript", "JavaScript"],
+    "name": "Frontend",
+    "skills": [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript"
+    ]
   },
   {
-    name: "Styling",
-    skills: ["Tailwind CSS", "CSS3", "SASS", "Bootstrap"],
+    "name": "Styling",
+    "skills": [
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Material UI",
+      "CSS3",
+      "SASS",
+      "Bootstrap"
+    ]
   },
   {
-    name: "State Management",
-    skills: ["Zustand", "Redux", "Context API"],
+    "name": "State & Data",
+    "skills": [
+      "Zustand",
+      "Redux",
+      "Context API",
+      "TanStack Query"
+    ]
   },
   {
-    name: "Backend & APIs",
-    skills: ["Node.js", "Express.js", "REST APIs", "Swagger"],
+    "name": "Forms",
+    "skills": [
+      "Formik",
+      "Yup"
+    ]
   },
   {
-    name: "Testing",
-    skills: ["Cypress", "Jest", "Unit Testing", "E2E Testing"],
+    "name": "Backend & APIs",
+    "skills": [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Swagger"
+    ]
   },
   {
-    name: "Tools",
-    skills: ["Git", "GitHub", "Figma", "Postman"],
+    "name": "Testing",
+    "skills": [
+      "Cypress",
+      "Jest",
+      "Unit Testing",
+      "E2E Testing"
+    ]
   },
+  {
+    "name": "Tools",
+    "skills": [
+      "Git",
+      "GitHub",
+      "Vite",
+      "Figma",
+      "Postman"
+    ]
+  }
 ];
 
 function SkillRow({
@@ -52,10 +92,7 @@ function SkillRow({
       className="grid grid-cols-1 md:grid-cols-[minmax(0,220px)_1fr] gap-3 md:gap-10 py-7 border-b border-slate-200 dark:border-white/10 last:border-b-0"
     >
       <div className="flex items-baseline gap-3 md:block">
-        <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-widest">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <h3 className="text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-slate-900 dark:text-white">
+        <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
           {category.name}
         </h3>
       </div>
@@ -89,14 +126,6 @@ export function Skills({ standalone = true }: { standalone?: boolean }) {
         >
           {standalone && (
             <>
-              <motion.div
-                variants={itemVariants}
-                className="flex items-center gap-3 mb-6 text-sm font-semibold tracking-widest text-blue-600 dark:text-blue-400"
-              >
-                <span>04</span>
-                <span className="h-px w-8 bg-blue-600/40 dark:bg-blue-400/40" />
-                <span className="uppercase text-slate-500 dark:text-slate-400">Skills</span>
-              </motion.div>
 
               <motion.div variants={itemVariants} className="mb-12">
                 <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">

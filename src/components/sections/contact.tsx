@@ -34,14 +34,6 @@ export function Contact() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
         >
-          <motion.div
-            variants={itemVariants}
-            className="flex items-center justify-center gap-3 mb-6 text-sm font-semibold tracking-widest text-blue-600 dark:text-blue-400"
-          >
-            <span>04</span>
-            <span className="h-px w-8 bg-blue-600/40 dark:bg-blue-400/40" />
-            <span className="uppercase text-slate-500 dark:text-slate-400">Contact</span>
-          </motion.div>
 
           <motion.div variants={itemVariants} className="mb-4 text-center">
             <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">
@@ -58,7 +50,7 @@ export function Contact() {
               Available for new opportunities
             </div>
             <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-              Have a project in mind? Let&apos;s work together to bring your ideas to life.
+              Open to Frontend Developer and Frontend Engineer roles.
             </p>
           </motion.div>
 

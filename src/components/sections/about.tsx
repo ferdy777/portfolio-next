@@ -27,7 +27,7 @@ export function About() {
           fill
           className="object-cover object-top grayscale"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-white dark:from-[#070a12] via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white dark:from-transparent via-transparent to-transparent" />
       </div>
 
       <div className="max-w-6xl relative mx-auto px-4 sm:px-6 lg:px-8">
@@ -38,14 +38,6 @@ export function About() {
           viewport={{ once: true, amount: 0.15 }}
           className="max-w-4xl"
         >
-          <motion.div
-            variants={itemVariants}
-            className="flex items-center gap-3 mb-6 text-sm font-semibold tracking-widest text-blue-600 dark:text-blue-400"
-          >
-            <span>01</span>
-            <span className="h-px w-8 bg-blue-600/40 dark:bg-blue-400/40" />
-            <span className="uppercase text-slate-500 dark:text-slate-400">About</span>
-          </motion.div>
 
           <motion.h2
             variants={itemVariants}
@@ -59,7 +51,7 @@ export function About() {
             variants={itemVariants}
             className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl"
           >
-            Frontend Engineer with 3+ years of experience building production web applications with React, TypeScript, and Next.js across fintech, automotive, and SaaS products. Experienced in building reusable component libraries, integrating REST APIs, optimizing performance, and delivering responsive, client-facing platforms from design to production.
+            Frontend Engineer with 4 years of experience building production web applications with React, Next.js, TypeScript and JavaScript across education, fintech, automotive, healthcare and SaaS. Built a multi-tenant school management platform with secure onboarding and role-based access, and a VIN-powered vehicle booking system. Experienced in reusable component libraries, REST API integration and responsive design.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-2.5 mt-8">
